@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="card">
+        <h1>Ihr Versuch</h1>
+
+        <p>
+            Im Praktikum machen Sie einen der beiden Versuche, 5 oder 6. Wählen Sie den, den Sie durchführen werden;
+            das Lernmodul bereitet Sie dann auf ihn vor. Den anderen Versuch können Sie sich ansehen, wenn Sie mit Ihrem
+            fertig sind.
+        </p>
+
+        <div class="decision-options decision-options--two decision-options--rows">
+            <div class="decision-option decision-option-learning" [class.decision-option--disabled]="!canEnter('W')">
+                <h3>Versuch 5: Spezifische Wärme der Luft und Gasthermometer</h3>
+                <ul>
+                    <li>Teil A: Druck einer festen Gasmenge gegen die Temperatur, verlängert zum absoluten Nullpunkt</li>
+                    <li>Teil B: Druckstoß durch die Energie eines Kondensators; daraus die Freiheitsgrade und
+                        <i>c</i><sub>V</sub> der Luft</li>
+                </ul>
+                <p class="decision-option-note">Studierende im Zwei-Fächer-Bachelor machen in diesem Block Versuch 5.</p>
+                <img src="assets/images/w1_setup/versuch.jpg" alt="Foto von Versuch 5, Teil B" class="decision-option-img">
+                <button (click)="choose('W')" class="decision-btn decision-btn-learning" [disabled]="!canEnter('W')">
+                    {{ isOwn('W') ? 'Zurück zu Versuch 5 →' : 'Versuch 5 →' }}</button>
+            </div>
+
+            <div class="decision-option decision-option-learning" [class.decision-option--disabled]="!canEnter('K')">
+                <h3>Versuch 6: Der Adiabatenexponent</h3>
+                <ul>
+                    <li>Teil A, nach Rüchardt: <i>κ</i> aus der Schwingungsdauer eines Körpers auf einem Gaspolster, für
+                        Luft, Argon und Kohlendioxid</li>
+                    <li>Teil B, nach Clément-Desormes: <i>κ</i> der Luft aus zwei Überdrücken vor und nach einer
+                        adiabatischen Ausdehnung</li>
+                </ul>
+                <p class="decision-option-note">&nbsp;</p>
+                <img src="assets/images/k1_setup/versuch.jpg" alt="Foto von Versuch 6 mit beiden Aufbauten" class="decision-option-img">
+                <button (click)="choose('K')" class="decision-btn decision-btn-learning" [disabled]="!canEnter('K')">
+                    {{ isOwn('K') ? 'Zurück zu Versuch 6 →' : 'Versuch 6 →' }}</button>
+            </div>
+        </div>
+
+        @if (strands.own() && !strands.otherOpen()) {
+            <p class="decision-option-note">Der andere Versuch öffnet sich, sobald Sie die Anleitung Ihres Versuchs erreicht haben.</p>
+        }
+
+        <div class="button-container">
+            @if (devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">← Zurück zu den Grundlagen</button>
+            }
+        </div>
+    </div>
+</div>

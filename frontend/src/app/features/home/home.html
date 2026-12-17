@@ -1,0 +1,86 @@
+<div class="container">
+    <div class="card">
+        <h1>Lernmodul „Ideale Gase“</h1>
+        <p class="home-intro">
+            Dieses Lernmodul bereitet zwei Versuche vor, von denen Sie einen machen:
+            <strong>Versuch 5, Spezifische Wärme der Luft und Gasthermometer</strong>, und
+            <strong>Versuch 6, Der Adiabatenexponent</strong>. Beide enden bei derselben Frage: Wie viele Freiheitsgrade
+            hat ein Gas? Sie beginnen deshalb mit gemeinsamen Grundlagen und wählen danach Ihren Versuch.
+        </p>
+
+        <details class="spoiler">
+            <summary class="spoiler-summary">Worum geht es physikalisch?</summary>
+            <div class="spoiler-content">
+                <p>
+                    Ein Gas besteht aus Molekülen, die frei umherfliegen. Führt man ihm Energie zu, verteilt sie sich auf
+                    alles, was die Moleküle tun können: fliegen, sich drehen, manchmal schwingen. Je mehr solche
+                    Möglichkeiten es gibt, desto weniger wird das Gas bei derselben Energie wärmer. Versuch 5 misst das
+                    direkt am Druckanstieg, Versuch 6 an der Steifigkeit des Gases, wenn es schnell zusammengedrückt wird.
+                </p>
+                <p>
+                    Dieselbe Physik steckt in der Fahrradpumpe, die warm wird, im Kühlschrank, im Motor und im Wetter:
+                    Aufsteigende Luft dehnt sich aus und kühlt dabei ab, ohne Wärme abzugeben.
+                </p>
+            </div>
+        </details>
+
+        <details class="spoiler">
+            <summary class="spoiler-summary">Wie funktioniert das Lernmodul?</summary>
+            <div class="spoiler-content">
+                <p>
+                    Zu Beginn entscheiden Sie, ob Sie die Grundlagen im Lernmodul erarbeiten oder sie in einem kurzen Test
+                    zeigen. Danach wählen Sie Ihren Versuch; das Lernmodul führt Sie durch seinen Aufbau, die Physik der
+                    beiden Teile und die Messung. Unterwegs beantworten Sie Fragen, die Sie beliebig oft wiederholen
+                    können, und arbeiten mit Simulationen, die zeigen, was im Versuch unsichtbar bleibt: die Moleküle, die
+                    Temperatur des Gases und seinen Weg im <i>p</i>-<i>V</i>-Diagramm.
+                </p>
+                <p>
+                    Begriffe, die im Text hervorgehoben sind, werden im Glossar erklärt. Ein Klick darauf öffnet die
+                    Erklärung, ohne dass Sie die Seite verlassen.
+                </p>
+            </div>
+        </details>
+
+        <div class="home-paths">
+            <a class="path-card" routerLink="/decision/dec-s-basics">
+                <div class="path-card-body">
+                    <h3 class="path-card-title">Ihr Weg durch das Lernmodul</h3>
+                    <p class="path-card-focus">Erst die gemeinsamen Grundlagen, dann Ihr Versuch</p>
+                    <ol class="path-card-steps">
+                        @for (seg of shared; track seg.id) {
+                            <li class="path-step">
+                                <span class="path-marker" aria-hidden="true">{{ seg.number }}</span>
+                                {{ seg.label }}
+                            </li>
+                        }
+                    </ol>
+                    <div class="home-strands">
+                        @for (s of strands; track s.id) {
+                            <div class="home-strand">
+                                <p class="home-strand-name">{{ s.name }}</p>
+                                <ol class="path-card-steps">
+                                    @for (seg of s.segments; track seg.id) {
+                                        <li class="path-step">
+                                            <span class="path-marker" aria-hidden="true">
+                                                @if (seg.icon) {
+                                                    <svg viewBox="0 0 16 16"><path [attr.d]="seg.icon"/></svg>
+                                                } @else {
+                                                    {{ seg.number }}
+                                                }
+                                            </span>
+                                            {{ seg.label }}
+                                        </li>
+                                    }
+                                </ol>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <p class="home-goal">
+            Am Ende: <strong>Ihre persönliche Zusammenfassung</strong> zum Herunterladen, als Vorbereitung auf Versuch und Protokoll
+        </p>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="container">
+    <div class="card">
+        <h1>Einstieg: Lernmodul oder Test</h1>
+
+        <p>
+            Beide Versuche, 5 und 6, bauen auf denselben Grundlagen auf: dem idealen Gas, seiner inneren Energie, den
+            Freiheitsgraden und dem Unterschied zwischen isothermen und adiabatischen Zustandsänderungen. Wählen Sie, wie
+            Sie einsteigen möchten. Danach wählen Sie Ihren Versuch.
+        </p>
+
+        <div class="decision-options decision-options--two">
+            <div class="decision-option decision-option-learning">
+                <h3>Lernmodul</h3>
+                <p>Erarbeiten Sie die Grundlagen in zwei Kapiteln mit Simulationen: das ideale Gas im Teilchenmodell und
+                    wohin die Energie geht, die man einem Gas zuführt.</p>
+                <img src="assets/decision/learn.png" alt="Ausschnitt einer Lernseite: ein Hinweis und eine Frage zum Druck eines erwärmten Gases" class="decision-option-img">
+                <button (click)="toLearning()" class="decision-btn decision-btn-learning">Zum Lernmodul →</button>
+            </div>
+
+            <div class="decision-option decision-option-test" [class.decision-option--disabled]="testDisabled && !devMode.isEnabled">
+                <h3>Test</h3>
+                <p>Sie kennen die Grundlagen schon? Fünf Fragen, jede nur einmal zu beantworten. Mit 80 % geht es direkt
+                    zur Wahl Ihres Versuchs, sonst zurück hierher zum Lernmodul.</p>
+                <img src="assets/decision/test.png" alt="Ausschnitt des Tests: eine Frage zu Freiheitsgraden" class="decision-option-img">
+                <button (click)="toTest()" class="decision-btn decision-btn-test" [disabled]="testDisabled && !devMode.isEnabled">Zum Test →</button>
+            </div>
+        </div>
+
+        @if (testDisabled) {
+            <p class="decision-option-note">Der Test ist abgeschlossen. Der Weg führt nun über das Lernmodul.</p>
+        }
+
+        <div class="button-container">
+            @if (devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">← Zurück zur Startseite</button>
+            }
+            @if (testPassed || devMode.isEnabled) {
+                <button class="btn" (click)="toExperiment()">Weiter zur Wahl Ihres Versuchs →</button>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="container">
+    <div class="card">
+        <h1>Messstrategie 5 ({{ page() }}/2)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Ablauf</p> }
+            @default { <p class="page-subheadline">Freie Simulation</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <div [innerHTML]="html['measureText1a']"></div>
+                <div [innerHTML]="html['measureText1b']"></div>
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['measureText1c']"></div>
+                </div>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['measureText2a']"></p>
+                <app-gas-sim presetId="free-5" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

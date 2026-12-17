@@ -1,0 +1,44 @@
+<div class="container">
+    <div class="card">
+        <h1 class="h1-test">
+            @if (isResult) { <span>Test: Grundlagen – Ergebnis</span> }
+            @else { <span>Test: Grundlagen ({{ page }}/{{ total }})</span> }
+        </h1>
+
+        @for (q of questions; track q.questionId; let i = $index) {
+            @if (page === i + 1) {
+                @if (q.kind === 'single') {
+                    <app-test-single-choice
+                        [questionId]="q.questionId" [question]="q.question" [questionInstruction]="q.questionInstruction"
+                        [options]="q.options" [correctAnswer]="q.correctAnswer" [maxPoints]="q.maxPoints"
+                        [containerId]="q.containerId" (onSubmit)="onSubmit(i, $event)">
+                    </app-test-single-choice>
+                } @else {
+                    <app-test-multiple-choice
+                        [questionId]="q.questionId" [question]="q.question" [questionInstruction]="q.questionInstruction"
+                        [options]="q.options" [correctAnswers]="q.correctAnswers" [maxPoints]="q.maxPoints"
+                        [pointsPerCorrectClick]="q.pointsPerCorrectClick" [containerId]="q.containerId"
+                        (onSubmit)="onSubmit(i, $event)">
+                    </app-test-multiple-choice>
+                }
+            }
+        }
+
+        @if (isResult) {
+            <app-end-page [testId]="testId" testTitle="Grundlagen" [thresholds]="thresholds" (resultsCalculated)="onResults($event)"></app-end-page>
+        }
+
+        <div class="button-container">
+            @if (page > 1 || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ page === 1 ? '← Zurück zur Entscheidungsseite' : '← Zurück' }}</button>
+            }
+            @if (isResult) {
+                <button class="btn" (click)="goForward()">{{ continueLinkText }} →</button>
+            } @else if (page === total) {
+                <button class="btn" (click)="goForward()" [disabled]="!allSubmitted">Test beenden →</button>
+            } @else {
+                <button class="btn" (click)="goForward()">Weiter →</button>
+            }
+        </div>
+    </div>
+</div>

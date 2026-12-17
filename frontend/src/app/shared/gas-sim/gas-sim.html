@@ -1,0 +1,94 @@
+<div class="gsim">
+    <div class="sim-canvas-container gsim-canvases">
+        @for (view of views; track view) {
+            <canvas #canvas class="sim-canvas gsim-canvas" role="img"
+                [class.gsim-canvas--drag]="isDraggable(view)"
+                [attr.aria-label]="viewLabel(view)"
+                [attr.width]="canvasSize(view)[0]" [attr.height]="canvasSize(view)[1]"
+                [style.flex]="canvasFlex(view)" [style.max-width.px]="canvasSize(view)[0] * 1.35"
+                (pointerdown)="onPointerDown(view, $event)" (pointermove)="onPointerMove(view, $event)"
+                (pointerup)="onPointerUp()" (pointercancel)="onPointerUp()"></canvas>
+        }
+    </div>
+
+    <!-- the panel: choices, sliders, switches, readouts, buttons, hints (precession's layout, design_notes.md section 4.3) -->
+    <div class="sim-controls-panel sim-panel">
+        @for (c of choices(); track c.key) {
+            <div class="sim-choice" role="radiogroup" [attr.aria-label]="c.label">
+                <strong>{{ c.label }}:</strong>
+                @for (o of c.options; track o.value) {
+                    <button type="button" class="sim-choice-option" role="radio" [attr.aria-checked]="choiceValue(c.key) === o.value"
+                        [class.sim-choice-option--on]="choiceValue(c.key) === o.value" [disabled]="failed()"
+                        (click)="onChoice(c.key, o.value)">{{ o.label }}</button>
+                }
+            </div>
+        }
+
+        @if (sliders().length) {
+            <div class="sim-controls" [class.sim-controls--triples]="sliders().length >= 3">
+                @for (c of sliders(); track c.key) {
+                    <div class="sim-controls-group">
+                        <div class="sim-slider-label">
+                            <strong [innerHTML]="c.label + ': '"></strong>
+                            <output>{{ sliderText(c) }}</output>
+                        </div>
+                        <input class="sim-slider" type="range" [min]="c.log ? 0 : c.min" [max]="c.log ? 1000 : c.max" [step]="c.log ? 1 : c.step"
+                            [value]="sliderPosition(c)" [disabled]="failed()" [attr.aria-label]="c.label"
+                            (input)="onSliderInput(c, $event)">
+                    </div>
+                }
+            </div>
+        }
+
+        @if (toggles().length || switches().length) {
+            <div class="sim-toolbar">
+                @for (c of toggles(); track c.key) {
+                    <div class="sim-switch-container gsim-toggle">
+                        <label class="sim-switch">
+                            <input type="checkbox" [checked]="toggleValue(c.key)" [disabled]="failed()" (change)="onToggle(c.key, $event)">
+                            <span></span>
+                        </label>
+                        <span [innerHTML]="c.label"></span>
+                    </div>
+                }
+                @for (c of switches(); track c.show) {
+                    <div class="sim-switch-container">
+                        <label class="sim-switch">
+                            <input type="checkbox" [checked]="isOn(c.show)" [disabled]="failed()" (change)="onSwitch(c.show, $event)">
+                            <span></span>
+                        </label>
+                        <span [innerHTML]="c.label"></span>
+                    </div>
+                }
+            </div>
+        }
+
+        @if (readoutList().length) {
+            <div class="sim-readouts">
+                @for (r of readoutList(); track $index) {
+                    <span>{{ r }}</span>
+                }
+            </div>
+        }
+
+        <div class="sim-run-controls">
+            @for (c of buttons(); track c.action) {
+                <button class="eval-btn" [disabled]="failed()" (click)="onButton(c)">{{ buttonLabel(c) }}</button>
+            }
+            <button class="eval-btn" [disabled]="failed()" (click)="togglePause()">{{ paused() ? 'Weiter' : 'Pause' }}</button>
+            <button class="eval-btn" [disabled]="failed()" (click)="reset()">Zurücksetzen</button>
+        </div>
+
+        <div class="sim-hints">
+            @if (message()) {
+                <p class="gsim-message" aria-live="polite">{{ message() }}</p>
+            }
+            @if (failed()) {
+                <p>Die Simulation kann in diesem Browser nicht angezeigt werden. Sie können trotzdem weitergehen.</p>
+            }
+            @if (config.gateHint && !gateReached) {
+                <p class="sim-gate-hint">{{ config.gateHint }}</p>
+            }
+        </div>
+    </div>
+</div>

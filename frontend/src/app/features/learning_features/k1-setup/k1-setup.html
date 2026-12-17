@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="card">
+        <h1>Versuchsaufbau 6 ({{ page() }}/2)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Einführung</p> }
+            @default { <p class="page-subheadline">Komponenten</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <div [innerHTML]="html['setupText1a']"></div>
+                <div class="video-container">
+                    <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/H6cO4AjzZv4"
+                        title="Video zu Versuch 6: Der Adiabatenexponent" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <p class="image-description" [innerHTML]="html['setupText1b']"></p>
+                </div>
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['setupText1c']"></div>
+                </div>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['setupText2a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/k1_setup/versuch.jpg" alt="Foto von Versuch 6 mit beschrifteten Teilen: links Glasbehälter mit Entlüftungsventil, Verschlussventil, Blasebalg und Ölmanometer; rechts Glasrohr mit Schwingkörper, Lichtschranke, Austrittsöffnung, Entlüftungsventil, Gasregulierventil und Gasversorgung; vorne der Zähler" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['setupText2b']"></p>
+                </div>
+                <p [innerHTML]="html['setupText2c']"></p>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+
+                <!-- the labelled figure only once the labelling task is solved: it is its solution -->
+                @if (solved['question2']) {
+                    <div class="full-width-image-container figure-small">
+                        <img src="assets/images/k1_setup/ruechardt.svg" alt="Derselbe Aufbau beschriftet: Glaskolben, Glasrohr, Schwingkörper, Schlitz, Lichtschranke, Gasregulierventil, Entlüftungsventil, Zähler" class="full-width-image">
+                        <p class="image-description" [innerHTML]="html['setupText2d']"></p>
+                    </div>
+                }
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/k1_setup/clement.svg" alt="Skizze von Teil B: Flasche mit Entlüftungsventil oben, Blasebalg mit Ventil links, Ölmanometer mit Spiegelskala rechts" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['setupText2e']"></p>
+                </div>
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

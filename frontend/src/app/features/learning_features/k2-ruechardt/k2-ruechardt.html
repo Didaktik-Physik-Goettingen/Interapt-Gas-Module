@@ -1,0 +1,64 @@
+<div class="container">
+    <div class="card">
+        <h1>Teil A: Rüchardt ({{ page() }}/3)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Die Gasfeder</p> }
+            @case (2) { <p class="page-subheadline">Schwingungsdauer und κ</p> }
+            @default { <p class="page-subheadline">Selbststeuerung und Gaswechsel</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['springText1a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/k2_ruechardt/gasfeder.svg" alt="Ein Körper der Masse m im Rohr mit Querschnitt A; oben der Luftdruck b, unten der Gasdruck p und das Volumen V; die Auslenkung Δx" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['springText1b']"></p>
+                </div>
+                <p [innerHTML]="html['springText1c']"></p>
+                <!-- the prediction before the simulation that answers it -->
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <p [innerHTML]="html['springText1d']"></p>
+                <app-gas-sim presetId="sim-gas-spring" />
+                <p [innerHTML]="html['springText1e']"></p>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+                <div class="link-box" [innerHTML]="html['springText1f']"></div>
+                <div class="link-box" [innerHTML]="html['springText1g']"></div>
+            }
+
+            @if (page() === 2) {
+                <div [innerHTML]="html['springText2a']"></div>
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" [reference]="kappa" (answered)="onAnswered('question3', $event)" />
+                <p [innerHTML]="html['springText2b']"></p>
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+                <p [innerHTML]="html['springText2c']"></p>
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <p [innerHTML]="html['springText2d']"></p>
+                <app-question [questionId]="q.question6.questionId" [def]="q.question6" (answered)="onAnswered('question6', $event)" />
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['springText3a']"></p>
+                <!-- the prediction before the simulation that answers it -->
+                <app-question [questionId]="q.question7.questionId" [def]="q.question7" (answered)="onAnswered('question7', $event)" />
+                <p [innerHTML]="html['springText3b']"></p>
+                <app-gas-sim presetId="sim-ruechardt" />
+                <div [innerHTML]="html['springText3c']"></div>
+                <div class="full-width-image-container">
+                    <img src="assets/images/k2_ruechardt/selbststeuerung.svg" alt="Vier Phasen: 1 der Körper unter dem Schlitz, der Druck steigt; 2 er steigt über die Ruhelage; 3 über dem Schlitz entweicht Gas; 4 er fällt unter den Schlitz" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['springText3d']"></p>
+                </div>
+                <app-question [questionId]="q.question8.questionId" [def]="q.question8" (answered)="onAnswered('question8', $event)" />
+                <p [innerHTML]="html['springText3e']"></p>
+                <p [innerHTML]="html['springText3f']"></p>
+                <app-question [questionId]="q.question9.questionId" [def]="q.question9" (answered)="onAnswered('question9', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()" [disabled]="!gate(embeds[page() - 1])">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

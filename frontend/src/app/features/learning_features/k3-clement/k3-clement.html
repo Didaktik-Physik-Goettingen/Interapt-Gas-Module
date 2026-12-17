@@ -1,0 +1,76 @@
+<div class="container">
+    <div class="card">
+        <h1>Teil B: Clément-Desormes ({{ page() }}/4)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Pumpen, Warten, Ablesen</p> }
+            @case (2) { <p class="page-subheadline">Kurz öffnen</p> }
+            @case (3) { <p class="page-subheadline">Der Weg im p-V-Diagramm</p> }
+            @default { <p class="page-subheadline">Längere Öffnungszeiten</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['clementText1a']"></p>
+                <p [innerHTML]="html['clementText1b']"></p>
+                <app-gas-sim presetId="sim-bottle" />
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <p [innerHTML]="html['clementText1c']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/k3_clement/u_rohr.svg" alt="U-Rohr mit Öl vor einer Spiegelskala; links zur Flasche, Spiegel h_l tiefer; rechts offen, Spiegel h_r höher; Δh dazwischen" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['clementText1d']"></p>
+                </div>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['clementText2a']"></p>
+                <p [innerHTML]="html['clementText2b']"></p>
+                <app-gas-sim presetId="sim-bottle-2" />
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+                <p [innerHTML]="html['clementText2c']"></p>
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['clementText3a']"></p>
+                <!-- the path first as a question, then the simulation shows it -->
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <p [innerHTML]="html['clementText3b']"></p>
+                <app-gas-sim presetId="sim-bottle-3" />
+                <div [innerHTML]="html['clementText3c']"></div>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/k3_clement/zustaende.svg" alt="p-V-Diagramm: Zustand a oben links, adiabatisch hinab zu b, c auf den Luftdruck b, senkrecht hinauf zu d auf der Isotherme durch a" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['clementText3d']"></p>
+                </div>
+                <p [innerHTML]="html['clementText3e']"></p>
+                <app-question [questionId]="q.question6.questionId" [def]="q.question6" (answered)="onAnswered('question6', $event)" />
+                @if (solved['question6'] || devMode.isEnabled) {
+                    <div class="derivation-step" [innerHTML]="html['clementText3f']"></div>
+                    <app-question [questionId]="q.question7.questionId" [def]="q.question7" (answered)="onAnswered('question7', $event)" />
+                }
+                @if ((solved['question6'] && solved['question7']) || devMode.isEnabled) {
+                    <div class="derivation-step" [innerHTML]="html['clementText3g']"></div>
+                    <app-question [questionId]="q.question8.questionId" [def]="q.question8" [reference]="kappa" (answered)="onAnswered('question8', $event)" />
+                }
+            }
+
+            @if (page() === 4) {
+                <p [innerHTML]="html['clementText4a']"></p>
+                <!-- the prediction before the simulation that answers it -->
+                <app-question [questionId]="q.question9.questionId" [def]="q.question9" (answered)="onAnswered('question9', $event)" />
+                <p [innerHTML]="html['clementText4b']"></p>
+                <app-gas-sim presetId="sim-opening" />
+                <p [innerHTML]="html['clementText4c']"></p>
+                <p [innerHTML]="html['clementText4d']"></p>
+                <app-question [questionId]="q.question10.questionId" [def]="q.question10" (answered)="onAnswered('question10', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()" [disabled]="!gate(embeds[page() - 1])">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

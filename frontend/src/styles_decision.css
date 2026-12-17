@@ -1,0 +1,158 @@
+/* Decision pages - choice between test, learning module, and simulation */
+
+.decision-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.decision-option {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--surface-option);
+    border: 1px solid var(--border-soft);
+    border-radius: min(8px, var(--radius-max));
+    transition: all 0.3s ease;
+}
+
+.decision-option h3 {
+    color: var(--text-primary);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--text-primary);
+}
+
+.decision-option p {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    text-align: left;   /* justified text leaves large gaps in a column this narrow */
+}
+
+/* Each card is highlighted with the colour of the option it leads to */
+.decision-option-learning:hover,
+.decision-option-simulation:hover {
+    background: var(--surface-option-hover);
+    border-color: var(--text-primary);
+}
+
+.decision-option-test:hover {
+    background: var(--surface-option-hover);
+    border-color: var(--physik-gelb);
+}
+
+/* Decision buttons - colour-coded per option type */
+.decision-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.6rem;
+    border-radius: min(6px, var(--radius-max));
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+/* Learning module and simulation - same style as the evaluation button (.eval-btn) on learning pages */
+.decision-btn-learning,
+.decision-btn-simulation {
+    background: var(--control-fill);
+    color: var(--control-text);
+    border: 2px solid var(--control-fill);
+}
+
+.decision-btn-learning:hover,
+.decision-btn-simulation:hover {
+    background: var(--card-bg);
+    color: var(--control-fill);
+    border-color: var(--control-fill);
+}
+
+/* Test - physik-gelb, matching .test-btn */
+.decision-btn-test {
+    background: var(--physik-gelb);
+    color: white;
+    border: 2px solid var(--physik-gelb);
+}
+
+.decision-btn-test:hover {
+    background: var(--card-bg);
+    color: var(--physik-gelb);
+    border-color: var(--physik-gelb);
+}
+
+/* Grayed-out card when the option is unavailable (e.g. test already failed) */
+.decision-option--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Option images — sit between description text and the action button; figures keep their white plate */
+.decision-option-img {
+    display: block;
+    width: 100%;
+    background: white;
+    object-fit: cover;
+    border-radius: min(6px, var(--radius-max));
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Stack the options on narrow screens */
+@media (max-width: 600px) {
+    .decision-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* two cards (the gas module's entry and „Ihr Versuch“) */
+.decision-options--two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* „Ihr Versuch“: what each experiment measures */
+.decision-option ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.2rem;
+    text-align: left;
+}
+
+.decision-option-note {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* „Ihr Versuch“: the cards share their rows (title, parts, note, photo, button), so Versuch 5's long title doesn't push
+   its card's content below Versuch 6's (Carlo, 2026-12-17). Every card has these five children. */
+.decision-options--rows {
+    row-gap: 0;
+}
+
+.decision-options--rows > .decision-option {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+}
+
+/* a long title wraps between words, left-aligned, as on the start page */
+.decision-option h3 {
+    text-align: left;
+    hyphens: manual;
+}
+
+@media (max-width: 600px) {
+    .decision-options--two {
+        grid-template-columns: 1fr;
+    }
+
+    .decision-options--rows > .decision-option + .decision-option {
+        margin-top: 1.5rem;
+    }
+}

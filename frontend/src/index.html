@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<title>Ideale Gase</title>
+	<base href="/">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" type="image/x-icon" href="assets/icons/gas_icon.svg">
+
+	<!-- design and light/dark before the first paint (no flash); the rule as in ThemeService (theme.ts) and the
+	     portal's design.js: dark where the design has it, always in a dark-only one (Vibe) -->
+	<script>
+		try {
+			var designs = { m: { dark: false }, classic: { dark: false }, barbie: { dark: false }, vibe: { dark: false, onlyDark: true } };
+			var design = localStorage.getItem('design');
+			if (designs[design]) document.documentElement.setAttribute('data-design', design);
+			if ((designs[design] && designs[design].onlyDark) || (localStorage.getItem('theme') === 'dark' && !(designs[design] && !designs[design].dark))) {
+				document.documentElement.setAttribute('data-theme', 'dark');
+			}
+		} catch (e) { /* storage blocked: CVC, light */ }
+	</script>
+
+	<!-- MathJax Configuration -->
+    <script>
+        MathJax = {
+            loader: { load: ['[tex]/html'] },
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                packages: { '[+]': ['html'] }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+	<app-root></app-root>
+</body>
+</html>

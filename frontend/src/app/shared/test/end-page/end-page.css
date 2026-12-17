@@ -1,0 +1,122 @@
+.test-results-container {
+    background: var(--card-bg);
+    border-radius: min(12px, var(--radius-max));
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--physik-gelb);
+    text-align: center;
+}
+
+.test-results-container.low {
+    background: var(--result-incorrect-bg);
+}
+
+.test-results-container.medium {
+    background: rgba(255, 152, 0, 0.12);
+}
+
+.test-results-container.high {
+    background: var(--result-correct-bg);
+}
+
+/* Title */
+.results-title {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+/* Score Display */
+.score-display {
+    margin-bottom: 1rem;
+}
+
+.score-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.points-earned {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.points-separator {
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+.points-max {
+    font-size: 3rem;
+    color: var(--text-muted);
+}
+
+.score-label {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+/* Percentage Display */
+.percentage-display {
+    margin: 2rem 0;
+}
+
+.percentage-value {
+    display: inline-block;
+    font-size: 3rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border-radius: min(50px, var(--radius-max));
+    background: var(--card-bg);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+/* Performance Message */
+.performance-message {
+    margin: 2rem 0;
+}
+
+.performance-message p {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+    .test-results-container {
+        padding: 2rem 1rem;
+    }
+
+    .results-title {
+        font-size: 1.5rem;
+    }
+
+    .points-earned {
+        font-size: 3rem;
+    }
+
+    .points-separator,
+    .points-max {
+        font-size: 2rem;
+    }
+
+    .percentage-value {
+        font-size: 2.5rem;
+    }
+
+    .performance-message p {
+        font-size: 1rem;
+    }
+}

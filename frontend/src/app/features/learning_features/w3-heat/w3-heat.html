@@ -1,0 +1,63 @@
+<div class="container">
+    <div class="card">
+        <h1>Teil B: Wärme aus dem Kondensator ({{ page() }}/3)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Die Energie des Kondensators</p> }
+            @case (2) { <p class="page-subheadline">Der Druckstoß</p> }
+            @default { <p class="page-subheadline">Von Δp zu den Freiheitsgraden</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['heatText1a']"></p>
+                <div class="full-width-image-container">
+                    <img src="assets/images/w3_heat/energieweg.svg" alt="Der Weg der Energie: Kondensator, Heizdraht, Gas, Wände" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['heatText1b']"></p>
+                </div>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" [reference]="energy" (answered)="onAnswered('question1', $event)" />
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['heatText1c']"></div>
+                </div>
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['heatText2a']"></p>
+                <app-gas-sim presetId="sim-pulse" />
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+                <p [innerHTML]="html['heatText2b']"></p>
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+                <p [innerHTML]="html['heatText2c']"></p>
+                <p [innerHTML]="html['heatText2d']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/w3_heat/manometer.svg" alt="Wassermanometer: weiter Schenkel r2 am Gas, Wasser sinkt um s2; enger Schenkel r1 offen, Wasser steigt um s1; Höhenunterschied Δh" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['heatText2e']"></p>
+                </div>
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['heatText3a']"></p>
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                @if (solved['question5'] || devMode.isEnabled) {
+                    <div class="derivation-step" [innerHTML]="html['heatText3b']"></div>
+                    <app-question [questionId]="q.question6.questionId" [def]="q.question6" (answered)="onAnswered('question6', $event)" />
+                }
+                @if ((solved['question5'] && solved['question6']) || devMode.isEnabled) {
+                    <div class="derivation-step" [innerHTML]="html['heatText3c']"></div>
+                    <div class="derivation-step" [innerHTML]="html['heatText3d']"></div>
+                    <app-question [questionId]="q.question7.questionId" [def]="q.question7" [reference]="deltaV" (answered)="onAnswered('question7', $event)" />
+                    <p [innerHTML]="html['heatText3e']"></p>
+                    <app-question [questionId]="q.question8.questionId" [def]="q.question8" [reference]="fromSlope" (answered)="onAnswered('question8', $event)" />
+                    <app-question [questionId]="q.question9.questionId" [def]="q.question9" (answered)="onAnswered('question9', $event)" />
+                }
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()" [disabled]="!gate(embeds[page() - 1])">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

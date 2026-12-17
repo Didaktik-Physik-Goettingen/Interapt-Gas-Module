@@ -1,0 +1,69 @@
+/* shared by the learning pages (precession's pages each had a copy of this) */
+.card {
+    animation: slideIn 0.3s ease-in-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.full-width-image-container {
+    margin: 2rem auto;
+    max-width: 720px;
+}
+
+.full-width-image-container.figure-small {
+    max-width: 520px;
+}
+
+.full-width-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: min(8px, var(--radius-max));
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+/* a box linking the physics to another experiment (Pohlscher Resonator, Trägheitsmoment): text only, no navigation
+   (the order of the experiments differs between lab groups; inertia's design_notes.md, section 2) */
+.link-box {
+    margin: 1.5rem 0;
+    padding: 0.9rem 1.25rem;
+    border-left: 4px solid var(--uni-blau-3);
+    border-radius: min(6px, var(--radius-max));
+    background: var(--surface-option);
+}
+
+.link-box-title {
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+
+/* the Lehrportal's video (Pohl's e1-intro-experiment) */
+.video-container {
+    margin: 2rem 0;
+}
+
+.video-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: min(8px, var(--radius-max));
+}
+
+/* a derivation: each step a question first, then shown (W3 3/3, K3 3/4) */
+.derivation-step {
+    margin: 1.25rem 0;
+    padding: 0.75rem 1.25rem;
+    border-left: 3px solid var(--border-soft);
+}
+
+/* image questions with four small diagrams: two per row */
+.figure-pair {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}

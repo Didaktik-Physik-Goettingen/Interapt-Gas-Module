@@ -1,0 +1,83 @@
+<div class="container">
+    <div class="card">
+        <h1>Wohin geht die Energie? ({{ page() }}/4)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Innere Energie und Freiheitsgrade</p> }
+            @case (2) { <p class="page-subheadline">Erster Hauptsatz und Wärmekapazitäten</p> }
+            @case (3) { <p class="page-subheadline">Adiabatisch oder isotherm?</p> }
+            @default { <p class="page-subheadline">Freiheitsgrade und κ</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <p [innerHTML]="html['energyText1a']"></p>
+                <!-- the prediction before the simulation that answers it -->
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+                <p [innerHTML]="html['energyText1b']"></p>
+                <app-gas-sim presetId="sim-dof" />
+                <p [innerHTML]="html['energyText1c']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/s2_energy/hantel.svg" alt="Eine Hantel aus zwei Atomen mit drei Achsen: die Achse durch beide Atome (zählt nicht) und zwei Achsen senkrecht dazu (zählen)" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['energyText1e']"></p>
+                </div>
+                <p [innerHTML]="html['energyText1d']"></p>
+                <div [innerHTML]="html['energyText1f']"></div>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+                <app-question [questionId]="q.question4.questionId" [def]="q.question4" (answered)="onAnswered('question4', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['energyText2a']"></p>
+                <div [innerHTML]="html['energyText2b']"></div>
+                <app-question [questionId]="q.question5.questionId" [def]="q.question5" (answered)="onAnswered('question5', $event)" />
+                <p [innerHTML]="html['energyText2c']"></p>
+                <app-question [questionId]="q.question6.questionId" [def]="q.question6" (answered)="onAnswered('question6', $event)" />
+            }
+
+            @if (page() === 3) {
+                <p [innerHTML]="html['energyText3a']"></p>
+                <!-- the prediction before the simulation that answers it -->
+                <app-question [questionId]="q.question7.questionId" [def]="q.question7" (answered)="onAnswered('question7', $event)" />
+                <p [innerHTML]="html['energyText3b']"></p>
+                <app-gas-sim presetId="sim-piston" />
+                <div [innerHTML]="html['energyText3c']"></div>
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['energyText3d']"></div>
+                </div>
+                <p [innerHTML]="html['energyText3e']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/s2_energy/isotherme_adiabate.svg" alt="p-V-Diagramm: Isotherme und Adiabate durch denselben Startpunkt; die Adiabate fällt steiler" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['energyText3f']"></p>
+                </div>
+                <app-question [questionId]="q.question8.questionId" [def]="q.question8" (answered)="onAnswered('question8', $event)" />
+                <app-question [questionId]="q.question9.questionId" [def]="q.question9" (answered)="onAnswered('question9', $event)" />
+            }
+
+            @if (page() === 4) {
+                <p [innerHTML]="html['energyText4a']"></p>
+                <app-gas-sim presetId="sim-piston-f" />
+                <p [innerHTML]="html['energyText4b']"></p>
+                <app-question [questionId]="q.question10.questionId" [def]="q.question10" (answered)="onAnswered('question10', $event)" />
+                <p [innerHTML]="html['energyText4c']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/s2_energy/h2_cv.svg" alt="Molare Wärmekapazität von Wasserstoff gegen die Temperatur, logarithmisch: Stufen bei 3/2, 5/2 und 7/2 R; bei Raumtemperatur 5/2 R" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['energyText4d']"></p>
+                </div>
+                <p [innerHTML]="html['energyText4e']"></p>
+                <div class="full-width-image-container">
+                    <img src="assets/images/s2_energy/co2_schwingungen.svg" alt="Die drei Schwingungsformen des CO2: symmetrische und asymmetrische Streckschwingung und die Biegeschwingung" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['energyText4f']"></p>
+                </div>
+                <app-question [questionId]="q.question11.questionId" [def]="q.question11" (answered)="onAnswered('question11', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()" [disabled]="!gate(embeds[page() - 1])">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

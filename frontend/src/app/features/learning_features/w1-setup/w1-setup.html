@@ -1,0 +1,56 @@
+<div class="container">
+    <div class="card">
+        <h1>Versuchsaufbau 5 ({{ page() }}/2)</h1>
+        @switch (page()) {
+            @case (1) { <p class="page-subheadline">Einführung</p> }
+            @default { <p class="page-subheadline">Komponenten</p> }
+        }
+
+        <div class="content">
+            @if (page() === 1) {
+                <div [innerHTML]="html['setupText1a']"></div>
+                <div class="video-container">
+                    <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/a8yhauy9L7Q"
+                        title="Video zu Versuch 5: Spezifische Wärme der Luft und Gasthermometer" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <p class="image-description" [innerHTML]="html['setupText1b']"></p>
+                </div>
+                <div class="learning-lamp">
+                    <div class="learning-lamp-text" [innerHTML]="html['setupText1c']"></div>
+                </div>
+                <app-question [questionId]="q.question1.questionId" [def]="q.question1" (answered)="onAnswered('question1', $event)" />
+            }
+
+            @if (page() === 2) {
+                <p [innerHTML]="html['setupText2a']"></p>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/w1_setup/versuch.jpg" alt="Foto von Teil B mit beschrifteten Teilen: Gasvolumen mit Heizdraht, U-Schenkel-Wassermanometer mit Beleuchtung, Kondensatoren, Quecksilberschalter, Spannungsregelung" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['setupText2b']"></p>
+                </div>
+                <div class="full-width-image-container figure-small">
+                    <img src="assets/images/w1_setup/thermometer.svg" alt="Skizze des Gasthermometers: Metallkugel im Wasserbad auf der Heizplatte, Rohr zum Manometer, Thermometer und Rührstab im Bad" class="full-width-image">
+                    <p class="image-description" [innerHTML]="html['setupText2c']"></p>
+                </div>
+                <p [innerHTML]="html['setupText2d']"></p>
+                <app-question [questionId]="q.question2.questionId" [def]="q.question2" (answered)="onAnswered('question2', $event)" />
+
+                <!-- the labelled figure only once the labelling task is solved: it is its solution -->
+                @if (solved['question2']) {
+                    <div class="full-width-image-container">
+                        <img src="assets/images/w1_setup/cylinder.svg" alt="Derselbe Aufbau beschriftet: Zylinder mit Luft und Heizdraht, Ventil, Wassermanometer, Kondensator C, Quecksilberschalter, Spannungsquelle" class="full-width-image">
+                        <p class="image-description" [innerHTML]="html['setupText2e']"></p>
+                    </div>
+                }
+                <app-question [questionId]="q.question3.questionId" [def]="q.question3" (answered)="onAnswered('question3', $event)" />
+            }
+        </div>
+
+        <div class="button-container">
+            @if (!isFirstPage || devMode.isEnabled) {
+                <button class="btn btn-back" (click)="goBack()">{{ isFirstPage ? '← ' + back.label : '← Zurück' }}</button>
+            }
+            <button class="btn" (click)="goForward()">{{ isLastPage ? forward.label + ' →' : 'Weiter →' }}</button>
+        </div>
+    </div>
+</div>

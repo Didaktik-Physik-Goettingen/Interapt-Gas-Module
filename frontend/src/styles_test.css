@@ -1,0 +1,321 @@
+/* Test container */
+.h1-test {
+    color: var(--test-h1-color);
+}
+
+
+.test-container {
+    background: var(--card-bg);
+    border-radius: min(12px, var(--radius-max));
+    padding: 1.75rem 2rem;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    margin-bottom: 2rem;
+    border: 1px solid var(--physik-gelb);
+}
+
+.test-container.submitted {
+    opacity: 0.9;
+    background: var(--surface-disabled);
+}
+
+.test-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Test question */
+.test-question {
+    font-size: 1.1rem;
+    hyphens: auto;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.test-instruction {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+
+/* Test-specific button - no conflict with .btn */
+.test-btn {
+    width: 100%;
+    background: var(--physik-gelb);
+    color: white;
+    padding: 0.6rem;
+    border: 2px solid var(--physik-gelb);
+    border-radius: min(6px, var(--radius-max));
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.test-btn:hover:not(:disabled) {
+    background: var(--card-bg);
+    color: var(--physik-gelb);
+    border: 2px solid var(--physik-gelb);
+}
+
+.test-btn:active {
+    transform: scale(0.98);
+    transition: none; /* snaps down instantly */
+    touch-action: manipulation;
+}
+
+.test-btn:disabled {
+    background: var(--grau-60);
+    border: 2px solid var(--grau-60);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Test-specific button for true-false-Test - no conflict with .btn; hover and selection like .choice-option */
+.testtf-btn {
+    width: 15%;
+    min-width: 80px;
+    background: var(--surface-option);
+    color: var(--text-primary);
+    padding: 0.4rem;
+    border: 1px solid var(--border-soft);
+    border-radius: min(8px, var(--radius-max));
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.testtf-btn:hover:not(:disabled) {
+    background: var(--surface-option-hover);
+    border-color: var(--uni-blau-4);
+}
+
+.testtf-btn.selected,
+.testtf-btn.selected:hover:not(:disabled) {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 1px var(--text-primary);
+}
+
+.testtf-btn:disabled {
+    background: transparent;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.testtf-btn.correct:disabled {
+    background: var(--result-correct-bg);
+    border-color: var(--result-correct-border);
+    color: var(--result-correct-text);
+    font-weight: 700;
+    opacity: 1;
+}
+
+.testtf-btn.incorrect:disabled {
+    background: var(--result-incorrect-bg);
+    border-color: var(--result-incorrect-border);
+    color: var(--result-incorrect-text);
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* Test result feedback */
+.test-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: min(8px, var(--radius-max));
+    border-left: 4px solid;
+    animation: slideDown 0.3s ease;
+}
+
+.test-result.correct {
+    background: var(--result-correct-bg);
+    border-color: var(--result-correct-border);
+    color: var(--result-correct-text);
+}
+
+.test-result.partial {
+    background: var(--result-incorrect-bg);
+    border-color: var(--result-incorrect-border);
+    color: var(--result-incorrect-text);
+}
+
+.test-result.incorrect {
+    background: var(--result-incorrect-bg);
+    border-color: var(--result-incorrect-border);
+    color: var(--result-incorrect-text);
+}
+
+.test-result p {
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.points-breakdown {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Choice options container */
+.choice-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+/* Individual choice option */
+.choice-option {
+    display: flex;
+    align-items: center;
+    padding: 0.65rem 0.85rem;
+    background: var(--surface-option);
+    border: 1px solid var(--border-soft);
+    border-radius: min(8px, var(--radius-max));
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.choice-option:hover:not(.disabled) {
+    background: var(--surface-option-hover);
+    border-color: var(--uni-blau-4);
+}
+
+.choice-option.disabled {
+    cursor: not-allowed;
+}
+
+/* Option label - matches evaluation option span */
+.option-label {
+    flex: 1;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Indicators (checkmark/cross) */
+.indicator {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.correct-indicator {
+    color: var(--result-correct-border);
+}
+
+.incorrect-indicator {
+    color: var(--result-incorrect-border);
+}
+
+/* Highlight correct answer after submission (user selected it and was right) */
+.choice-option.correct {
+    background: var(--result-correct-bg);
+    border-color: var(--result-correct-border);
+}
+
+/* Correct answer the user did not select — badge carries the message, no border change */
+
+/* Highlight incorrect answer after submission */
+.choice-option.incorrect {
+    background: var(--result-incorrect-bg);
+    border-color: var(--result-incorrect-border);
+}
+
+/* Badge shown on unselected correct options */
+.richtige-antwort-badge--neutral {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--surface-option);
+    border: 1px solid var(--border-soft);
+    border-radius: min(12px, var(--radius-max));
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.richtige-antwort-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--result-correct-text);
+    background: var(--result-correct-bg);
+    border: 1px solid var(--result-correct-border);
+    border-radius: min(12px, var(--radius-max));
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Badge shown on unselected wrong options */
+.falsche-antwort-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--result-incorrect-text);
+    background: var(--result-incorrect-bg);
+    border: 1px solid var(--result-incorrect-border);
+    border-radius: min(12px, var(--radius-max));
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* Column wrapper for true-false buttons + badge — keeps badge below buttons */
+.statement-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+/* ✓/✗ symbol inside true-false Wahr/Falsch button */
+.testtf-indicator {
+    margin-left: 0.3rem;
+}
+/* ── Small screens ───────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .test-container {
+        padding: 1.25rem 1rem;
+    }
+
+    .test-result {
+        padding: 1rem;
+    }
+
+    /* true-false: Wahr/Falsch buttons share the row below the statement
+       (the row stacking itself lives in test-true-false.css) */
+    .statement-right {
+        align-items: stretch;
+    }
+
+    .statement-options .testtf-btn {
+        flex: 1;
+        width: auto;
+        margin-top: 0;
+    }
+
+    .statement-right .richtige-antwort-badge--neutral {
+        align-self: flex-start;
+    }
+}

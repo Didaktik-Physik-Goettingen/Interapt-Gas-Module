@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <!-- Outer ring, as the other modules' icons -->
+    <circle cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
+    <!-- a gas: two dumbbells and two single atoms, each with a short trail of motion -->
+    <g fill="white" stroke="white" stroke-linecap="round">
+        <line x1="27" y1="36" x2="43" y2="28" stroke-width="4"/>
+        <circle cx="27" cy="36" r="6" stroke="none"/><circle cx="43" cy="28" r="6" stroke="none"/>
+        <line x1="58" y1="66" x2="72" y2="76" stroke-width="4"/>
+        <circle cx="58" cy="66" r="6" stroke="none"/><circle cx="72" cy="76" r="6" stroke="none"/>
+        <circle cx="68" cy="38" r="6.5" stroke="none"/>
+        <circle cx="33" cy="66" r="6.5" stroke="none"/>
+        <line x1="54" y1="45" x2="61" y2="41" stroke-width="3" opacity="0.6"/>
+        <line x1="38" y1="56" x2="34" y2="61" stroke-width="3" opacity="0.6"/>
+    </g>
+</svg>
