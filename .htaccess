@@ -3,7 +3,7 @@ RewriteEngine On
 # Set this to the sub-path where the module lives on the server.
 # Example: if the URL is https://example.com/gas/ use: RewriteBase /gas/ [on the server]
 # If it lives at the domain root (i.e. locally) use: RewriteBase / [local]
-RewriteBase /
+RewriteBase /gas
 
 # ── Angular client-side routing ───────────────────────────────────────────────
 # Serve real files and directories as-is; everything else → index.html
