@@ -20,9 +20,9 @@ export const setupText1b = `
 `;
 
 export const setupText1c = `
-    Das Lernmodul bereitet die Auswertung vor: Es erklärt, was Sie messen, warum Sie es so messen und wie Sie aus den
-    Messwerten die gefragten Größen gewinnen, bis zu den Herleitungen und Erklärungen, die das Skript verlangt. Die
-    Messwerte, die Rechnung mit ihnen und die Fehlerbetrachtung im Protokoll sind Ihre eigene Arbeit.
+    Das Lernmodul bereitet Sie auf den Versuch vor. Es führt Sie vom Aufbau über die Physik der beiden Teile bis zur
+    Messstrategie, sodass Sie am Versuchsplatz wissen, was Sie messen, warum Sie es so messen und worauf es dabei
+    ankommt. Dieselbe Physik brauchen Sie danach auch für die Auswertung.
 `;
 
 

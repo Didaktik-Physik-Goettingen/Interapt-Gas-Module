@@ -1,11 +1,13 @@
 <div class="gsim">
-    <div class="sim-canvas-container gsim-canvases">
+    <div class="sim-canvas-container gsim-canvases" [class.gsim-canvases--single]="views.length === 1"
+        [style.max-width.px]="views.length === 1 ? singlePlateWidth() : null">
         @for (view of views; track view) {
             <canvas #canvas class="sim-canvas gsim-canvas" role="img"
                 [class.gsim-canvas--drag]="isDraggable(view)"
                 [attr.aria-label]="viewLabel(view)"
                 [attr.width]="canvasSize(view)[0]" [attr.height]="canvasSize(view)[1]"
                 [style.flex]="canvasFlex(view)" [style.max-width.px]="canvasSize(view)[0] * 1.35"
+                [style.min-width]="'min(100%, ' + canvasSize(view)[0] * 0.7 + 'px)'"
                 (pointerdown)="onPointerDown(view, $event)" (pointermove)="onPointerMove(view, $event)"
                 (pointerup)="onPointerUp()" (pointercancel)="onPointerUp()"></canvas>
         }

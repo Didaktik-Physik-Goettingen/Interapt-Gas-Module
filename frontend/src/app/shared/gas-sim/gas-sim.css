@@ -1,26 +1,29 @@
 /* The canvases sit on the module's light plate in every design and theme (as figures do); the panel follows the theme.
    Panel rules as precession's sim-panel.css (layout classes from styles_simulation.css). */
 
-/* no grey plate behind the canvases (Carlo, 2026-12-17: too present around a single canvas narrower than the page);
-   each canvas sits on the page like a figure, with the figures' shadow */
 .gsim-canvases {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
     padding: 0.75rem;
     margin-bottom: 0;
-    background: transparent;
+}
+
+/* a single view: the grey plate hugs the canvas (its width is bound in gas-sim.html), so the plate's edge is as close
+   to it as between two views. At full width it left a wide grey margin beside S1's box (Carlo, 2026-12-17; the plate
+   itself stays, as in every module's simulations). */
+.gsim-canvases--single {
+    margin-inline: auto;
 }
 
 .gsim-canvas {
-    /* three or more views wrap rather than shrink until their labels can't be read */
-    min-width: min(100%, 340px);
+    /* three or more views wrap rather than shrink until their labels can't be read: the minimum width is 70 % of each
+       view's own size (bound in gas-sim.html). A fixed 340 px stretched the tall Rüchardt view beyond its share, so it
+       stood taller than the view beside it (2026-12-17). */
     max-width: 100%;
     width: 100%;
     height: auto;
-    border: 1px solid var(--border-soft);
-    border-radius: min(8px, var(--radius-max));
-    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+    border-radius: min(4px, var(--radius-max));
 }
 
 .sim-panel {

@@ -708,8 +708,18 @@ export class GasSim implements OnInit, AfterViewInit, OnDestroy {
         return this.config.views;
     }
 
+    /** grow in proportion to the aspect ratio (width / height), so views sharing a row get the same height and line up
+     *  at top and bottom (in proportion to the width, views of different shapes stood at different heights, centred:
+     *  Messstrategie 5, Carlo, 2026-12-17) */
     canvasFlex(view: SimView): string {
-        return `${VIEW_SIZE[view][0]} 1 0`;
+        const [w, h] = VIEW_SIZE[view];
+        return `${(100 * w / h).toFixed(1)} 1 0`;
+    }
+
+    /** a single view's plate: the canvas at its largest (1.35 × its size, as bound in gas-sim.html), the padding (0.75 rem
+     *  each side) and the canvas's border (2 px each side) */
+    singlePlateWidth(): number {
+        return this.canvasSize(this.views[0])[0] * 1.35 + 2 * 12 + 2 * 2;
     }
 
     canvasSize(view: SimView): [number, number] {
