@@ -306,11 +306,12 @@ export const SIM_PRESETS: Record<string, SimEmbedConfig> = {
         free: true,
         views: ['thermometer', 'ptheta', 'cylinder', 'timeline'],
         values: { ...START, timeScale: 60 },
-        show: { ...HIDE_ALL },
+        // a free simulation has no helper switches: what helps reading the experiment is always on, the rest is left to
+        // the pages that teach it (Carlo, 2026-12-18; Teilchen im Kolben: W2 1, Maximum markieren: W3 2)
+        show: { ...HIDE_ALL, gasTemp: true, fit: true },
         controls: [
             btn('Heizplatte an', 'heater'), HEAT_POWER, ZEITRAFFER_THERMO,
             VOLTAGE, btn('Ventil schließen', 'valve'), btn('Entladen', 'discharge'),
-            sw('gasTemp', 'Gastemperatur'), sw('inset', 'Teilchen im Kolben'), sw('fit', 'Ausgleichsgerade'), sw('maxMark', 'Maximum markieren'),
         ],
     },
     'free-6': {
@@ -321,13 +322,14 @@ export const SIM_PRESETS: Record<string, SimEmbedConfig> = {
         free: true,
         views: ['ruechardt', 'timeline', 'bottle', 'pv', 'kappa'],
         values: { ...START, gas: 'air', supply: 45, timeScale: 5 },
-        show: { ...HIDE_ALL },
+        // no helper switches (as free-5): the isotherm and the adiabat are what the p-V path is read against, the gas's
+        // temperature drives κ's drift with the opening time; the Selbststeuerung's helpers stay on K2 3/3, the states
+        // a–d on K3 3/4 (Carlo, 2026-12-18)
+        show: { ...HIDE_ALL, gasTemp: true, isotherm: true, adiabat: true },
         controls: [
             LAB_GAS, SUPPLY, { kind: 'toggle', key: 'slitOpen', label: 'Schlitz offen' }, { kind: 'toggle', key: 'ventOpen', label: 'Entlüftungsventil offen' },
             COUNTER, btn('Zähler starten', 'count'),
             OPENING, ZEITRAFFER_BOTTLE, btn('Pumpen', 'pump'), btn('Öffnen', 'open'),
-            sw('pressure', 'Druck unter dem Körper'), sw('flows', 'Gasströme'), sw('energyPeriod', 'Energie pro Periode'),
-            sw('gasTemp', 'Gastemperatur'), sw('states', 'Zustände a–d'), sw('isotherm', 'Isotherme'), sw('adiabat', 'Adiabate'),
         ],
     },
 };

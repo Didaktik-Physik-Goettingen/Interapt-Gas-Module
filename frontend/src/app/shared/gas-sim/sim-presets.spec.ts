@@ -34,8 +34,12 @@ describe('simulation presets', () => {
         expect(block[index + 1]).toContain(`presetId="${key}"`);
     });
 
-    it('offers helpers only as switches, never hidden in the start values of another embed', () => {
-        for (const [, p] of presets) {
+    it.each(presets.filter(([, p]) => p.free))('%s (free) has no helper switches: its helpers are fixed on or off', (_, p) => {
+        expect(p.controls.filter(c => c.kind === 'switch')).toEqual([]);
+    });
+
+    it('offers helpers only as switches, never hidden in the start values of another embed (free embeds excepted)', () => {
+        for (const [, p] of presets.filter(([, p]) => !p.free)) {
             const switches = p.controls.filter(c => c.kind === 'switch').map(c => (c as { show: string }).show);
             for (const helper of SIM_HELPERS) if (p.show[helper]) expect(switches).toContain(helper);
         }

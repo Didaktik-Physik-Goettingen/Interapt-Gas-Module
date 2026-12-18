@@ -32,6 +32,6 @@ export const measureText1c = `
 // ── Page 2: Freie Simulation ───────────────────────────────────────────────
 
 export const measureText2a = `
-    Beide Aufbauten, alle Einstellungen, alle Hilfen. Probieren Sie aus, was Sie im Versuch nicht tun würden: zu schnell
+    Beide Aufbauten mit allen Einstellungen. Probieren Sie aus, was Sie im Versuch nicht tun würden: zu schnell
     heizen, bei offenem Ventil entladen, zwei Schüsse kurz hintereinander.
 `;

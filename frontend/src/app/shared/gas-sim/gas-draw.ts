@@ -110,6 +110,16 @@ export function warmth(t: number): string {
     return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 }
 
+/** a gas's fill by its temperature: the plain gas fill at room temperature, tinted blue when colder and red when warmer
+ *  (u from −1 to 1). Until 2026-12-18 the fills used warmth(), whose middle is brown, so a gas at room temperature
+ *  looked hot (Carlo). */
+export function gasTint(u: number): string {
+    const k = Math.min(1, Math.abs(u)) * 0.8;
+    const from = [232, 238, 246], to = u < 0 ? [70, 120, 190] : [200, 45, 30];
+    const c = from.map((v, i) => Math.round(v + (to[i] - v) * k));
+    return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+}
+
 // ── a plot frame ───────────────────────────────────────────────────────────
 
 export interface Frame { left: number; right: number; top: number; bottom: number; x0: number; x1: number; y0: number; y1: number }
@@ -435,7 +445,7 @@ export function drawThermometer(ctx: CanvasRenderingContext2D, W: number, H: num
     ctx.stroke();
     // the sphere (metal) with its gas
     const scx = (beakerL + beakerR) / 2 - 18, scy = (waterTop + plateY) / 2 + 6, sr = Math.min(56, (plateY - waterTop) / 2 - 10);
-    ctx.fillStyle = v.showGas ? warmth(0.15 + v.gas / 100 * 0.75) : GAS_FILL;
+    ctx.fillStyle = v.showGas ? gasTint((v.gas - 20) / 60) : GAS_FILL;   // room temperature 20 °C: plain
     ctx.beginPath(); ctx.arc(scx, scy, sr, 0, 2 * Math.PI); ctx.fill();
     ctx.strokeStyle = METAL; ctx.lineWidth = 3; ctx.stroke();
     if (v.inset) {
@@ -536,7 +546,7 @@ export function drawCylinder(ctx: CanvasRenderingContext2D, W: number, H: number
     label(ctx, 'Schalter', cylL - 22, top + 40, 'center', GRAPHITE, FONT_SMALL);
     // the cylinder
     roundRect(ctx, cylL, cylT, cylR - cylL, cylB - cylT, 10,
-        v.showGas ? warmth(0.35 + Math.min(1, v.gasWarm / 1.2) * 0.6) : GAS_FILL, GRAPHITE, 2.5);
+        v.showGas ? gasTint(v.gasWarm / 1.2) : GAS_FILL, GRAPHITE, 2.5);
     // the wire, glowing while it heats
     ctx.save();
     ctx.strokeStyle = v.wire > 0.02 ? `rgb(${Math.round(120 + 135 * v.wire)}, ${Math.round(110 - 40 * v.wire)}, 60)` : GRAPHITE;
@@ -646,15 +656,17 @@ export function drawTube(ctx: CanvasRenderingContext2D, W: number, H: number, v:
     label(ctx, 'm', tx, by - 9, 'center', 'white', 'italic 12px "Segoe UI", Arial, sans-serif');
     // the gas's excess pressure
     if (v.showPressure) {
+        // shorter than the flask, so its two labels fit above the canvas's bottom edge (the value was cut off until
+        // 2026-12-18; the flask ends 24 px above it)
         const bar = Math.max(-1, Math.min(1, v.excess / 2500));
         const px = tx - flaskR - 40;
-        roundRect(ctx, px - 8, flaskCy - 60, 16, 120, 3, 'white', GRAPHITE, 1);
+        roundRect(ctx, px - 8, flaskCy - 46, 16, 92, 3, 'white', GRAPHITE, 1);
         ctx.fillStyle = GRAPHITE;
-        const h = bar * 55;
+        const h = bar * 42;
         ctx.fillRect(px - 5, flaskCy - Math.max(h, 0), 10, Math.abs(h));
         line(ctx, px - 10, flaskCy, px + 10, flaskCy, GRAPHITE, 1);
-        label(ctx, 'p − b', px, flaskCy + 72, 'center', GRAPHITE, FONT_SMALL);
-        label(ctx, `${Math.round(v.excess)} Pa`, px, flaskCy + 86, 'center', GRAPHITE, FONT_SMALL);
+        label(ctx, 'p − b', px, flaskCy + 57, 'center', GRAPHITE, FONT_SMALL);
+        label(ctx, `${Math.round(v.excess)} Pa`, px, flaskCy + 71, 'center', GRAPHITE, FONT_SMALL);
     }
     label(ctx, v.gasLabel, tx, flaskCy + 6, 'center', GRAPHITE, FONT_SMALL);
     // the regulator and its supply, the vent
@@ -696,7 +708,7 @@ export function drawBottle(ctx: CanvasRenderingContext2D, W: number, H: number, 
     label(ctx, v.title, 12, 16, 'left', NAVY, FONT_BIG);
     const bx = 150, bw = 170, by = 96, bh = H - by - 40;
     // the bottle
-    const fill = v.showGas ? warmth(0.5 + Math.max(-0.5, Math.min(0.5, v.gasWarm / 4))) : GAS_FILL;
+    const fill = v.showGas ? gasTint(v.gasWarm / 2) : GAS_FILL;
     roundRect(ctx, bx - bw / 2, by, bw, bh, 18, fill, GLASS, 2.5);
     roundRect(ctx, bx - 26, by - 26, 52, 30, 4, 'rgb(150, 120, 90)', GRAPHITE, 1.2);
     if (v.showGas) {

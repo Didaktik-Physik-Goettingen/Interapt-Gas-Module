@@ -27,6 +27,6 @@ export const measureText1b = `
 // ── Page 2: Freie Simulation ───────────────────────────────────────────────
 
 export const measureText2a = `
-    Beide Aufbauten, alle Einstellungen, alle Hilfen. Wechseln Sie das Gas mit und ohne offenes Entlüftungsventil und
+    Beide Aufbauten mit allen Einstellungen. Wechseln Sie das Gas mit und ohne offenes Entlüftungsventil und
     beobachten Sie die Schwingungsdauer; messen Sie in Teil B mit sehr kurzen und sehr langen Öffnungszeiten.
 `;

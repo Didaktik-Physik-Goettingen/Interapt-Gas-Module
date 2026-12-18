@@ -85,7 +85,7 @@
 .sim-readouts {
     display: flex;
     justify-content: center;
-    gap: 2.5rem;
+    gap: 0.5rem 2.5rem;     /* wrapped rows close together (2.5 rem both ways left a blank band in free-5) */
     flex-wrap: wrap;
     font-size: 1.05rem;
     font-weight: 700;
@@ -157,7 +157,7 @@
     }
 
     .sim-readouts {
-        gap: 1rem;
+        gap: 0.5rem 1rem;
     }
 }
 
